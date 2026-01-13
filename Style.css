@@ -1,0 +1,496 @@
+:root {
+    --main-color: #9c0101;
+    --text-light: #fffde3;
+    --bg: #010103;
+    --border: 1px solid rgba(255, 255, 255, 0.2);
+    --radius: 12px;
+    --font-title: 2.4rem;
+    --font-text: 1.6rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-light);
+    font-family: sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(10px);
+    border-bottom: var(--border);
+    z-index: 99;
+}
+
+header section {
+    padding: 1.2rem 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.log img {
+    width: 35px;
+    height: auto;
+    display: block;
+}
+
+.menu-hamburguer {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu-hamburguer span {
+    height: 3px;
+    width: 100%;
+    background: white;
+    border-radius: 3px;
+    transition: transform .25s ease, opacity .2s ease;
+}
+
+.menu-hamburguer:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.15);
+    outline-offset: 2px;
+}
+
+
+.menu-mobile {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100vh;
+    background: #111;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+.menu-mobile a {
+    color: white;
+    font-size: 1.8rem;
+    text-decoration: none;
+}
+
+.menu-mobile.open {
+    right: 0;
+}
+
+.home-container {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about {
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    background-image: url("./Imagem/ICGA.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 0;
+}
+
+.about>* {
+    position: relative;
+    z-index: 1;
+}
+
+.about h2 {
+    font-size: var(--font-title);
+    margin-bottom: 1.6rem;
+}
+
+/* Texto */
+.about p {
+    font-size: var(--font-text);
+    max-width: 90%;
+    margin: 0 auto;
+    text-align: justify;
+}
+
+.mvv-section {
+    padding: 4rem 1rem;
+}
+
+.mvv-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    margin: auto;
+}
+
+.mvv-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius);
+    padding: 2rem;
+}
+
+.mvv-card h3 {
+    font-size: 1.9rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.mvv-card p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.mvv-card ul {
+    font-size: 1.5rem;
+    line-height: 2;
+    margin-left: 2rem;
+}
+
+.divider {
+    display: none;
+}
+
+.culto {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    padding: 8rem;
+    color: white;
+
+}
+
+.culto-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.culto-slider img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.culto-slider img.active {
+    opacity: 1;
+}
+
+.culto::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    z-index: 2;
+}
+
+.culto-texto {
+    position: relative;
+    z-index: 3;
+}
+
+.culto-slider img {
+    position: absolute;
+    width: 130%;
+    height: 100%;
+    object-fit: cover;
+
+    transform: translateX(-18%);
+    object-position: left center;
+
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.cultos {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    width: 100%;
+    padding: 2rem;
+}
+
+.cultos-titulo {
+    text-align: center;
+    width: 100%;
+    font-size: var(--font-title);
+    margin: 3rem 0;
+}
+
+.cultos-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.culto {
+    width: 100%;
+    height: 260px;
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+}
+
+.culto::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.70);
+}
+
+.culto-texto {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.culto-texto h3 {
+    font-size: 2.8rem;
+    text-align: center;
+}
+
+.culto-texto h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.culto-texto p {
+    font-size: 1.3rem;
+    max-width: 300px;
+    text-align: justify;
+}
+
+.linha-cabecalho {
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0.8rem 0.4rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+}
+
+.linha-cabecalho span:nth-child(2),
+.linha span.dia {
+    padding-left: 6px;
+}
+
+.linha {
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0.8rem 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 1.4rem;
+    color: white;
+}
+
+.linha input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #00bb55;
+}
+
+.linha .dia {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.linha .livro {
+    text-align: left;
+}
+
+.linha .cap {
+    text-align: left;
+}
+
+.linha.marked span {
+    color: #7CFF7C !important;
+}
+
+.plano {
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+.plano h2 {
+    font-size: var(--font-title);
+}
+
+.plano p {
+    font-size: var(--font-text);
+    margin-top: 1rem;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.plano-container {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    padding: 1rem;
+}
+
+.mes {
+    border: var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.6rem;
+    overflow: hidden;
+}
+
+.mes-btn {
+    width: 100%;
+    padding: 1.4rem;
+    background: var(--main-color);
+    color: white;
+    font-size: 1.8rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dias-lista {
+    display: none;
+    background: #0f0f13;
+    padding: 1rem;
+}
+
+.mes.open .dias-lista {
+    display: block;
+}
+
+.btn-marcar-todos {
+    background: #fa0000;
+    padding: .8rem;
+    color: rgb(68, 65, 65);
+    font-size: 1.3rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.download-plano {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.download-plano h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+.download-plano p {
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    width: 80%;
+    /* ou 70%, 60%, etc */
+    margin-left: auto;
+    margin-right: auto
+}
+
+.btn-download {
+    display: inline-block;
+    background: var(--main-color);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-size: 1.6rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-download:hover {
+    background: #7a0000;
+}
+
+
+
+.footer {
+    background: #111;
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-top: 4rem;
+}
+
+.footer h2 {
+    font-size: 1rem;
+}
+
+.footer p {
+    opacity: .8;
+    font-size: 0.8rem;
+    margin: .4rem 0;
+}
+
+.footer-copy {
+    margin-top: 1rem;
+    opacity: .5;
+    font-size: 0.8rem;
+}
+
+.linha.marked span {
+    color: #7CFF7C !important;
+}
+
+.linha.marked input[type="checkbox"] {
+    accent-color: #00ff55;
+}
+
+.mes-btn.all-marked {
+    background-color: #025223 !important;
+    color: white !important;
+    border: 1px solid #02723c;
+}
